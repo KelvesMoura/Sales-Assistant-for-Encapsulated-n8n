@@ -1,0 +1,1430 @@
+{
+  "name": "Answer_New_Detox_v1.4.2",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "02a1fd15-25d4-4a34-9ecd-170da2ed8df0",
+              "leftValue": "={{ $json.body.output.Nome }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a8dc8db4-7e76-43f6-b341-e83b91ce5b37",
+              "leftValue": "={{ $json.body.output['Horário'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "66a37755-0640-4ff5-b270-a0f7d70496bd",
+              "leftValue": "={{ $json.body.output.Data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "id": "d1524801-2ff8-45c8-9cea-00cc016c82c8",
+      "name": "If",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [544, -224],
+      "id": "e127f9ae-27eb-4681-8bcd-2dabbd0bd154",
+      "name": "Loop Messages1"
+    },
+    {
+      "parameters": {
+        "content": "# **Agendamento de Call**",
+        "height": 700,
+        "width": 1440,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-96, -288],
+      "typeVersion": 1,
+      "id": "b06b3120-99a5-4fd8-bc67-6b9f64491f6b",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [544, 112],
+      "id": "72939959-cac3-472c-a681-ed20322b668b",
+      "name": "Loop Messages2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Webhook').item.json.body['Data Handler'][0].json.evo.server_url }}/message/sendText/{{ $('Webhook').item.json.body['Data Handler'][0].json.evo.instance }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $('Webhook').item.json.body.Evo.apikey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=5516991544172.whatsapp.net"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.formattedText }}"
+            },
+            {
+              "name": "options.delay",
+              "value": "={{ 1200 }}"
+            },
+            {
+              "name": "options.linkPreview",
+              "value": "={{ false }}"
+            },
+            {
+              "name": "mentionsEveryOne",
+              "value": "={{ false }}"
+            }
+          ]
+        },
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [832, 128],
+      "id": "e904c443-0965-4a59-a903-cadd9e284e47",
+      "name": "Send Cancelamento"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Webhook').item.json.body['Data Handler'][0].json.evo.server_url }}/message/sendText/{{ $('Webhook').item.json.body['Data Handler'][0].json.evo.instance }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $('Webhook').item.json.body.Evo.apikey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=5516991544172.whatsapp.net"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.formattedText }}"
+            },
+            {
+              "name": "options.delay",
+              "value": "={{ 1200 }}"
+            },
+            {
+              "name": "options.linkPreview",
+              "value": "={{ false }}"
+            },
+            {
+              "name": "mentionsEveryOne",
+              "value": "={{ false }}"
+            }
+          ]
+        },
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [832, -208],
+      "id": "dd8fe23b-8118-4c58-b942-432c42bc55e1",
+      "name": "Send Agendamento"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pegando o primeiro item do input\nconst data = $input.first().json;\n\n// Pegando o ID corretamente e removendo o domínio após '@'\nconst id = $input.first().json.body['Data Hander'].remoteJid.split('@')[0];|\n\n// Construindo a string formatada\nconst formattedText = `*Agendamento de Contato*\\n\\nNome: ${data['Nome']}\\nHorário: ${data[\"Horário\"]}\\nData: ${data['Data']}\\n\\nContato: ${id}`;\n\n// Retornando o resultado\nreturn [{ formattedText }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [208, -160],
+      "id": "d06507f5-7e53-472b-9d07-374e16a32f67",
+      "name": "Combine1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pegando o primeiro item do input\nconst data = $input.first().json.body.agendamento;\n\n// Pegando o ID corretamente e removendo o domínio após '@'\nconst id = $input.first().json.body['Data Hander'].remoteJid.split('@')[0];\n\n// Construindo a string formatada\nconst formattedText = `Ligação de *${data['Nome']} foi CANCELADO*\\n\\nNome: ${data['Nome']}\\nHorário: ${data['Horário']}\\nData: ${data['Data']}\\n\\nContato: ${id}`;\n\n// Retornando o resultado no formato correto\nreturn [{ json: { formattedText } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [208, 160],
+      "id": "eeb76c0c-9276-46f9-aaf8-872585e1d674",
+      "name": "Combine2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Webhook').item.json.body['Data Handler'][0].json.evo.server_url }}/message/sendText/{{ $('Webhook').item.json.body['Data Handler'][0].json.evo.instance }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $('Pre-Seleção').item.json.body['Data Handler'][0].json.evo.apikey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Pre-Seleção').item.json.body['Data Handler'][0].json.data.remoteJid }}"
+            },
+            {
+              "name": "text",
+              "value": "=*João Mendes*\n\n{{ $json.splitText }}"
+            },
+            {
+              "name": "options.delay",
+              "value": "={{ 1200 }}"
+            },
+            {
+              "name": "options.linkPreview",
+              "value": "={{ false }}"
+            },
+            {
+              "name": "mentionsEveryOne",
+              "value": "={{ false }}"
+            }
+          ]
+        },
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, -544],
+      "id": "fdc122f6-0a11-4374-a6fb-fe9ded16569a",
+      "name": "Send Text"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [320, -560],
+      "id": "6fdff42c-e245-4221-b4de-0d238b627530",
+      "name": "Loop Messages"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtém a variável 'output' do nó 'AI Agent'\nconst outputText = $('Webhook').first().json.body.message.message;\n\n// Divide o texto em um array usando '\\n\\n' como separador\nconst splitOutput = outputText.split('\\n\\n');\n\n// Cria itens separados para cada parte do array\nreturn splitOutput.map((text) => ({ json: { splitText: text } }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [48, -560],
+      "id": "b91daa0d-8de2-4b25-b2de-ca5cfa5211e6",
+      "name": "Split Messages"
+    },
+    {
+      "parameters": {
+        "content": "# **Texto**",
+        "height": 340,
+        "width": 1080,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-96, -656],
+      "typeVersion": 1,
+      "id": "a53fd0b0-5504-408d-82a8-707431dab2dd",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Webhook').item.json.body['Data Handler'][0].json.data.messageType }}",
+                    "rightValue": "audioMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "509d668b-9aa1-497b-af9d-2f0ba65caab4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a8ce4d29-bb73-4870-ab2a-c30fc8afb224",
+                    "leftValue": "={{ $('Webhook').item.json.body['Data Handler'][0].json.data.messageType }}",
+                    "rightValue": "conversation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Texto"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [-528, -720],
+      "id": "851bda05-f37a-4c25-9eed-ebebe36a6c04",
+      "name": "Seleção"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [320, -944],
+      "id": "8007fef7-e9c4-46f5-b747-86472294b293",
+      "name": "Loop Messages3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtém a variável 'output' do nó 'AI Agent'\nconst outputText = $('Webhook').first().json.body.message.message;\n\n// Divide o texto em um array usando '\\n\\n' como separador\nconst splitOutput = outputText.split('\\n\\n');\n\n// Cria itens separados para cada parte do array\nreturn splitOutput.map((text) => ({ json: { splitText: text } }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [48, -944],
+      "id": "41f3a34f-73f6-4f3b-b13b-fd3be76a437d",
+      "name": "Split Messages1"
+    },
+    {
+      "parameters": {
+        "content": "# **Áudio**",
+        "height": 340,
+        "width": 1640,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-96, -1040],
+      "typeVersion": 1,
+      "id": "0e9e445b-b8f8-4305-91ce-20973cb030a3",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [848, -928],
+      "id": "4fae0a71-3f0f-43b8-9c28-a76a6ef4c6f1",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/audio/speech",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "tts-1"
+            },
+            {
+              "name": "input",
+              "value": "={{ $json.splitText }}"
+            },
+            {
+              "name": "voice",
+              "value": "echo"
+            },
+            {
+              "name": "response_format",
+              "value": "opus"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [592, -928],
+      "id": "7928b83e-1f55-4027-a919-33d417d1e501",
+      "name": "Gera Áudio",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "ElevenLabs API"
+        },
+        "openAiApi": {
+          "id": "",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a8e50fa0-9ab6-47b5-9bbf-6db4d29d53af",
+              "leftValue": "={{ $json.body.output['Horário'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-800, -576],
+      "id": "bbf52c76-d6ec-4eb8-bae0-6576d8fa99e0",
+      "name": "Pre-Seleção"
+    },
+    {
+      "parameters": {
+        "content": "# **Qualificação do Formato**",
+        "height": 440,
+        "width": 540,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-896, -816],
+      "typeVersion": 1,
+      "id": "eeda73c2-d06f-4317-9ac6-46c08d2ddd56",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Webhook').item.json.body['Data Handler'][0].json.evo.server_url }}/message/sendWhatsAppAudio/{{ $('Webhook').item.json.body['Data Handler'][0].json.evo.instance }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $('Seleção').item.json.body['Data Handler'][0].json.evo.apikey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Seleção').item.json.body['Data Handler'][0].json.data.remoteJid }}"
+            },
+            {
+              "name": "audio",
+              "value": "={{ $json.data }}"
+            }
+          ]
+        },
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1088, -928],
+      "id": "240a05ca-854b-4b2c-84e8-df54f8218a8a",
+      "name": "Send Audio"
+    },
+    {
+      "parameters": {
+        "path": "meu-webhook",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-1664, 32],
+      "id": "dc8e3122-5153-4ca6-a547-4b3bb7f424b3",
+      "name": "Webhook",
+      "webhookId": "b66e7335-0aec-4bfa-8b8a-55a90fda7d98"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.link }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1024, 832],
+      "id": "21c8457e-c56f-4cf2-9dbe-1229a9fa7c28",
+      "name": "Get Image",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "jsCode": "function generateRandomNumber() {\n    return Math.floor(Math.random() * 3) + 2;\n}\n\nreturn [{ json: { randomNumber: generateRandomNumber() } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [288, 928],
+      "id": "f003e591-b637-460b-be30-970b339971f9",
+      "name": "Random Image"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "clientes_chat",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telefoneCliente",
+              "condition": "eq",
+              "keyValue": "={{ $json.body['Data Handler'][0].json.data.remoteJid }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "={{ true }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [384, 544],
+      "id": "540bfb32-ead3-4e1d-8bc4-1aa87164dc3e",
+      "name": "Update Client",
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "new_detox_images",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "1"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [384, 752],
+      "id": "9da96329-f8e4-4ae4-b597-a209b15b8967",
+      "name": "Image Into",
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "new_detox_images",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $json.randomNumber }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [512, 928],
+      "id": "dcaacc3a-e4ab-4c5a-8594-c951eefa5680",
+      "name": "Image Random",
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [768, 800],
+      "id": "60a89a3b-28dd-4393-b849-e11f4b25d7fc",
+      "name": "Loop Messages4"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [1248, 832],
+      "id": "5ce449c2-6dbc-438b-9498-b243d643f28b",
+      "name": "Extract from File1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Webhook').item.json.body['Data Handler'][0].json.evo.server_url }}/message/sendMedia/{{ $('Webhook').item.json.body['Data Handler'][0].json.evo.instance }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $('Webhook').item.json.body['Data Handler'][0].json.evo.apikey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Webhook').item.json.body['Data Handler'][0].json.data.remoteJid }}"
+            },
+            {
+              "name": "media",
+              "value": "={{ $json.data }}"
+            },
+            {
+              "name": "fileName",
+              "value": "={{ $('Get Image').item.json.name }}"
+            },
+            {
+              "name": "mimetype",
+              "value": "image/png"
+            },
+            {
+              "name": "mediatype",
+              "value": "=image"
+            },
+            {
+              "name": "caption",
+              "value": "=*João Mendes*\n\n{{ $('Cliente').item.json.body.message.message }}"
+            }
+          ]
+        },
+        "options": {
+          "allowUnauthorizedCerts": true
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1488, 832],
+      "id": "3a59fc5d-f21e-430d-b502-425bbaf44a86",
+      "name": "Send Image"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1344, -928],
+      "id": "97c0cd00-563c-47e7-aced-7dbc44d3c7fa",
+      "name": "Wait 2s_1",
+      "webhookId": "02a40931-729a-42bb-b684-70e5eb7eac4a"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1088, -208],
+      "id": "1f67fb87-7837-4cce-88ab-83602f57a26d",
+      "name": "Wait 2s_3",
+      "webhookId": "1c74a5ab-96e1-444b-bb48-fee0fba1460c"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [800, -544],
+      "id": "dcf43dfb-0d41-4842-85b3-fbf01c242df4",
+      "name": "Wait 2s_2",
+      "webhookId": "a554970a-71d0-4032-a622-8b53ed832d4c"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1088, 128],
+      "id": "ee2aec33-2322-4faa-88da-aba24c21335f",
+      "name": "Wait 2s_4",
+      "webhookId": "70b0f8e8-7625-41e2-962b-caa9bf0a0611"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1728, 832],
+      "id": "b7d8169e-64b2-4b3e-8b0f-d2a81254227a",
+      "name": "Wait 2s_5",
+      "webhookId": "cdb42ad8-64e3-42fc-93ee-db294cf93969"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.message.Image }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    },
+                    "id": "b82e6558-b37e-4d44-87f9-f040c14a8f33"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "553cea31-174c-4464-9d58-8bcc0a5c6699",
+                    "leftValue": "={{ $json.body.message.Image }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Image"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [-1296, 32],
+      "id": "61a67d78-5594-4722-8a92-7cf5305fe1fa",
+      "name": "Image"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body['Data Handler'][0].json.data.status }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    },
+                    "id": "5b85125b-c4f6-4ecb-accf-88f3c61dcd5b"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "New"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "aac081a8-0a84-45a1-98dd-2909ef75f2c9",
+                    "leftValue": "={{ $json.body['Data Handler'][0].json.data.status }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Client"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [-48, 848],
+      "id": "772f0ab3-b2b4-4605-8a8a-0999630d18af",
+      "name": "Cliente"
+    },
+    {
+      "parameters": {
+        "content": "# **Imagem**",
+        "height": 700,
+        "width": 2060,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-96, 480],
+      "typeVersion": 1,
+      "id": "e982b1c8-542a-4827-a182-b43dadddcd74",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# **Imagem**",
+        "height": 280,
+        "width": 300,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-1408, -80],
+      "typeVersion": 1,
+      "id": "05b5441c-8b14-4582-91b5-4982f7c4c546",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [-1616, -400],
+      "id": "a37851c3-abd6-4013-84cb-a17d8f2879cd",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Wj4BtjWybdG4QTZ6",
+          "mode": "list",
+          "cachedResultName": "Error_Notify_v1"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [-1408, -400],
+      "id": "a0701ade-e760-44f7-b5ae-274fe9f2d2d6",
+      "name": "Execute Workflow Notificação de Erros"
+    },
+    {
+      "parameters": {
+        "content": "# **Aviso de Erro**",
+        "height": 380,
+        "width": 540,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-1696, -544],
+      "typeVersion": 1,
+      "id": "97b5c7c5-7d62-42b1-90d7-8a026da27a6b",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "# **Input**",
+        "height": 280,
+        "width": 200,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-1696, -80],
+      "typeVersion": 1,
+      "id": "179f6fb1-59ea-4b24-bf0f-08eeaae0d0e0",
+      "name": "Sticky Note12"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Combine1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Combine2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Messages1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send Agendamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Messages2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send Cancelamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Cancelamento": {
+      "main": [
+        [
+          {
+            "node": "Wait 2s_4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Agendamento": {
+      "main": [
+        [
+          {
+            "node": "Wait 2s_3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine1": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine2": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Text": {
+      "main": [
+        [
+          {
+            "node": "Wait 2s_2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Messages": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Messages": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seleção": {
+      "main": [
+        [
+          {
+            "node": "Split Messages1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Split Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Messages3": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Gera Áudio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Messages1": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Send Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gera Áudio": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pre-Seleção": {
+      "main": [
+        [
+          {
+            "node": "Seleção",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Audio": {
+      "main": [
+        [
+          {
+            "node": "Wait 2s_1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image": {
+      "main": [
+        [
+          {
+            "node": "Extract from File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Random Image": {
+      "main": [
+        [
+          {
+            "node": "Image Random",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Into": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Random": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Messages4": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File1": {
+      "main": [
+        [
+          {
+            "node": "Send Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Image": {
+      "main": [
+        [
+          {
+            "node": "Wait 2s_5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2s_1": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2s_3": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2s_2": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2s_4": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2s_5": {
+      "main": [
+        [
+          {
+            "node": "Loop Messages4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image": {
+      "main": [
+        [
+          {
+            "node": "Pre-Seleção",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cliente": {
+      "main": [
+        [
+          {
+            "node": "Image Into",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update Client",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Random Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow Notificação de Erros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {},
+  "tags": [
+    {
+      "createdAt": "2025-03-04T19:19:33.635Z",
+      "updatedAt": "2025-03-04T19:19:33.635Z",
+      "id": "RORxv0a4mbSSZlLt",
+      "name": "New Detox"
+    },
+    {
+      "createdAt": "2025-03-30T14:41:37.420Z",
+      "updatedAt": "2025-03-30T14:41:37.420Z",
+      "id": "VV8QijP6sp9MZUvY",
+      "name": "ON"
+    }
+  ]
+}
